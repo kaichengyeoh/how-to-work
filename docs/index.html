@@ -1,0 +1,560 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>干法｜稻盛和夫</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #d4a84b;
+      --gold-light: #f0d080;
+      --gold-bg: #fffdf5;
+      --gold-border: #e8d8a8;
+      --text: #1a1a1a;
+      --text-muted: #888;
+      --bg: #fafaf8;
+      --card-bg: #ffffff;
+      --section-line: #e8e8e4;
+    }
+
+    body {
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "SimSun", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(160deg, #1a1208 0%, #2e1f04 60%, #3d2a0a 100%);
+      color: #fff;
+      padding: 72px 24px 64px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(212,168,75,0.18) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .hero-label {
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .hero-title {
+      font-size: clamp(2.4rem, 7vw, 3.8rem);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #fff;
+      line-height: 1.15;
+    }
+    .hero-title span {
+      color: var(--gold);
+    }
+    .hero-sub {
+      margin-top: 16px;
+      font-size: 1rem;
+      color: rgba(255,255,255,0.55);
+      letter-spacing: 0.06em;
+    }
+    .hero-divider {
+      width: 48px;
+      height: 2px;
+      background: var(--gold);
+      margin: 28px auto 0;
+      border-radius: 2px;
+    }
+    .hero-meta {
+      margin-top: 20px;
+      font-size: 13px;
+      color: rgba(255,255,255,0.38);
+      letter-spacing: 0.04em;
+    }
+
+    /* ── MAIN LAYOUT ── */
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 20px 80px;
+    }
+
+    /* ── SECTION ── */
+    .section {
+      margin-top: 56px;
+    }
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--section-line);
+    }
+    .section-num {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      background: var(--gold-bg);
+      border: 1px solid var(--gold-border);
+      border-radius: 4px;
+      padding: 2px 8px;
+      white-space: nowrap;
+    }
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #333;
+      letter-spacing: 0.04em;
+    }
+
+    /* ── CARDS GRID ── */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 12px;
+    }
+
+    .card {
+      display: block;
+      background: var(--card-bg);
+      border: 1px solid var(--section-line);
+      border-radius: 8px;
+      padding: 16px 18px;
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.18s, box-shadow 0.18s, transform 0.18s;
+      position: relative;
+    }
+    .card:hover {
+      border-color: var(--gold);
+      box-shadow: 0 4px 18px rgba(212,168,75,0.15);
+      transform: translateY(-2px);
+    }
+    .card-num {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      letter-spacing: 0.06em;
+    }
+    .card-title {
+      font-size: 0.93rem;
+      font-weight: 600;
+      line-height: 1.45;
+      color: #1a1a1a;
+    }
+    .card-arrow {
+      position: absolute;
+      bottom: 14px;
+      right: 14px;
+      color: var(--gold);
+      font-size: 12px;
+      opacity: 0;
+      transition: opacity 0.18s;
+    }
+    .card:hover .card-arrow { opacity: 1; }
+
+    /* intro card (chapter intros) */
+    .card.intro {
+      background: #fafaf7;
+      border-style: dashed;
+    }
+    .card.intro .card-title {
+      color: #666;
+      font-weight: 500;
+    }
+
+    /* ── FOOTER ── */
+    .site-footer {
+      margin-top: 72px;
+      padding: 24px;
+      text-align: center;
+      font-size: 13px;
+      color: #ccc;
+      border-top: 1px solid var(--section-line);
+    }
+
+    @media (max-width: 500px) {
+      .cards { grid-template-columns: 1fr 1fr; }
+      .hero-title { font-size: 2.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-label">Reading Notes · 学习笔记</div>
+  <h1 class="hero-title">干<span>法</span></h1>
+  <p class="hero-sub">工作即修行 &nbsp;·&nbsp; 稻盛和夫 著 &nbsp;·&nbsp; 曹岫云 译</p>
+  <div class="hero-divider"></div>
+  <p class="hero-meta">全书 54 节 &nbsp;·&nbsp; 约 70,166 字</p>
+</header>
+
+<div class="container">
+
+  <!-- 序 -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-num">序</span>
+      <span class="section-title">译者序 · 中文版序 · 前言</span>
+    </div>
+    <div class="cards">
+      <a class="card" href="chapters/01.html">
+        <div class="card-num">01</div>
+        <div class="card-title">译者序</div>
+        <span class="card-arrow">→</span>
+      </a>
+      <a class="card" href="chapters/02.html">
+        <div class="card-num">02</div>
+        <div class="card-title">中文版序</div>
+        <span class="card-arrow">→</span>
+      </a>
+      <a class="card" href="chapters/03.html">
+        <div class="card-num">03</div>
+        <div class="card-title">前言</div>
+        <span class="card-arrow">→</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 第1章 -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-num">第 1 章</span>
+      <span class="section-title">磨炼灵魂，提升心志——为什么要工作</span>
+    </div>
+    <div class="cards">
+      <a class="card intro" href="chapters/04.html">
+        <div class="card-num">04</div>
+        <div class="card-title">章节导读</div>
+        <span class="card-arrow">→</span>
+      </a>
+      <a class="card" href="chapters/05.html">
+        <div class="card-num">05</div>
+        <div class="card-title">我们为什么而工作</div>
+        <span class="card-arrow">→</span>
+      </a>
+      <a class="card" href="chapters/06.html">
+        <div class="card-num">06</div>
+        <div class="card-title">工作造就人格</div>
+        <span class="card-arrow">→</span>
+      </a>
+      <a class="card" href="chapters/07.html">
+        <div class="card-num">07</div>
+        <div class="card-title">"极度"认真地工作能扭转人生</div>
+        <span class="card-arrow">→</span>
+      </a>
+      <a class="card" href="chapters/08.html">
+        <div class="card-num">08</div>
+        <div class="card-title">那些智慧迸发的瞬间</div>
+        <span class="card-arrow">→</span>
+      </a>
+      <a class="card" href="chapters/09.html">
+        <div class="card-num">09</div>
+        <div class="card-title">乍看的不幸，实际上是幸事</div>
+        <span class="card-arrow">→</span>
+      </a>
+      <a class="card" href="chapters/10.html">
+        <div class="card-num">10</div>
+        <div class="card-title">努力工作的彼岸是美好人生</div>
+        <span class="card-arrow">→</span>
+      </a>
+      <a class="card" href="chapters/11.html">
+        <div class="card-num">11</div>
+        <div class="card-title">坚持"愚直地、认真地、诚实地"工作</div>
+        <span class="card-arrow">→</span>
+      </a>
+      <a class="card" href="chapters/12.html">
+        <div class="card-num">12</div>
+        <div class="card-title">要每天反省</div>
+        <span class="card-arrow">→</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 第2章 -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-num">第 2 章</span>
+      <span class="section-title">让自己喜欢上所从事的工作——如何投入工作</span>
+    </div>
+    <div class="cards">
+      <a class="card intro" href="chapters/13.html">
+        <div class="card-num">13</div>
+        <div class="card-title">章节导读</div>
+        <span class="card-arrow">→</span>
+      </a>
+      <a class="card" href="chapters/14.html">
+        <div class="card-num">14</div>
+        <div class="card-title">改变"心态"</div>
+        <span class="card-arrow">→</span>
+      </a>
+      <a class="card" href="chapters/15.html">
+        <div class="card-num">15</div>
+        <div class="card-title">"迷恋"工作</div>
+        <span class="card-arrow">→</span>
+      </a>
+      <a class="card" href="chapters/16.html">
+        <div class="card-num">16</div>
+        <div class="card-title">感动给人注入新的动力</div>
+        <span class="card-arrow">→</span>
+      </a>
+      <a class="card" href="chapters/17.html">
+        <div class="card-num">17</div>
+        <div class="card-title">"抱着产品睡"</div>
+        <span class="card-arrow">→</span>
+      </a>
+      <a class="card" href="chapters/18.html">
+        <div class="card-num">18</div>
+        <div class="card-title">倾听"产品的哭泣声"</div>
+        <span class="card-arrow">→</span>
+      </a>
+      <a class="card" href="chapters/19.html">
+        <div class="card-num">19</div>
+        <div class="card-title">成为"自燃型"的人</div>
+        <span class="card-arrow">→</span>
+      </a>
+      <a class="card" href="chapters/20.html">
+        <div class="card-num">20</div>
+        <div class="card-title">勇于在"旋涡中心"工作</div>
+        <span class="card-arrow">→</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 第3章 -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-num">第 3 章</span>
+      <span class="section-title">以"高目标"为动力——持续付出不亚于任何人的努力</span>
+    </div>
+    <div class="cards">
+      <a class="card intro" href="chapters/21.html">
+        <div class="card-num">21</div>
+        <div class="card-title">章节导读</div>
+        <span class="card-arrow">→</span>
+      </a>
+      <a class="card" href="chapters/22.html">
+        <div class="card-num">22</div>
+        <div class="card-title">不断树立"高目标"</div>
+        <span class="card-arrow">→</span>
+      </a>
+      <a class="card" href="chapters/23.html">
+        <div class="card-num">23</div>
+        <div class="card-title">首先"必须得想"</div>
+        <span class="card-arrow">→</span>
+      </a>
+      <a class="card" href="chapters/24.html">
+        <div class="card-num">24</div>
+        <div class="card-title">把愿望渗透到"潜意识"</div>
+        <span class="card-arrow">→</span>
+      </a>
+      <a class="card" href="chapters/25.html">
+        <div class="card-num">25</div>
+        <div class="card-title">当你竭尽全力时，神灵将会现身</div>
+        <span class="card-arrow">→</span>
+      </a>
+      <a class="card" href="chapters/26.html">
+        <div class="card-num">26</div>
+        <div class="card-title">付出"不亚于任何人的努力"乃是自然的机理</div>
+        <span class="card-arrow">→</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 第4章 -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-num">第 4 章</span>
+      <span class="section-title">持续就是力量——抓紧今天这一天</span>
+    </div>
+    <div class="cards">
+      <a class="card intro" href="chapters/27.html">
+        <div class="card-num">27</div>
+        <div class="card-title">章节导读</div>
+        <span class="card-arrow">→</span>
+      </a>
+      <a class="card" href="chapters/28.html">
+        <div class="card-num">28</div>
+        <div class="card-title">持续的力量能将"平凡"变为"非凡"</div>
+        <span class="card-arrow">→</span>
+      </a>
+      <a class="card" href="chapters/29.html">
+        <div class="card-num">29</div>
+        <div class="card-title">比昨天更进一步</div>
+        <span class="card-arrow">→</span>
+      </a>
+      <a class="card" href="chapters/30.html">
+        <div class="card-num">30</div>
+        <div class="card-title">全力过好今天这一天</div>
+        <span class="card-arrow">→</span>
+      </a>
+      <a class="card" href="chapters/31.html">
+        <div class="card-num">31</div>
+        <div class="card-title">能力要用"将来进行时"</div>
+        <span class="card-arrow">→</span>
+      </a>
+      <a class="card" href="chapters/32.html">
+        <div class="card-num">32</div>
+        <div class="card-title">将"不可能"变为"可能"</div>
+        <span class="card-arrow">→</span>
+      </a>
+      <a class="card" href="chapters/33.html">
+        <div class="card-num">33</div>
+        <div class="card-title">"已经不行了"的时候才是真正的开始</div>
+        <span class="card-arrow">→</span>
+      </a>
+      <a class="card" href="chapters/34.html">
+        <div class="card-num">34</div>
+        <div class="card-title">苦难和成功都是考验</div>
+        <span class="card-arrow">→</span>
+      </a>
+      <a class="card" href="chapters/35.html">
+        <div class="card-num">35</div>
+        <div class="card-title">不要有感性的烦恼</div>
+        <span class="card-arrow">→</span>
+      </a>
+      <a class="card" href="chapters/36.html">
+        <div class="card-num">36</div>
+        <div class="card-title">哪怕险峻高山，也要垂直攀登</div>
+        <span class="card-arrow">→</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 第5章 -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-num">第 5 章</span>
+      <span class="section-title">追求"完美主义"——怎样才能出色工作</span>
+    </div>
+    <div class="cards">
+      <a class="card intro" href="chapters/37.html">
+        <div class="card-num">37</div>
+        <div class="card-title">章节导读</div>
+        <span class="card-arrow">→</span>
+      </a>
+      <a class="card" href="chapters/38.html">
+        <div class="card-num">38</div>
+        <div class="card-title">出色的工作产生于"完美主义"</div>
+        <span class="card-arrow">→</span>
+      </a>
+      <a class="card" href="chapters/39.html">
+        <div class="card-num">39</div>
+        <div class="card-title">橡皮绝对擦不掉的错误</div>
+        <span class="card-arrow">→</span>
+      </a>
+      <a class="card" href="chapters/40.html">
+        <div class="card-num">40</div>
+        <div class="card-title">最重要的是"注重细节"</div>
+        <span class="card-arrow">→</span>
+      </a>
+      <a class="card" href="chapters/41.html">
+        <div class="card-num">41</div>
+        <div class="card-title">事先"看见完成时的状态"就定能成功</div>
+        <span class="card-arrow">→</span>
+      </a>
+      <a class="card" href="chapters/42.html">
+        <div class="card-num">42</div>
+        <div class="card-title">抓住一切机会磨炼"敏锐度"</div>
+        <span class="card-arrow">→</span>
+      </a>
+      <a class="card" href="chapters/43.html">
+        <div class="card-num">43</div>
+        <div class="card-title">不是"最佳"，而是"完美"</div>
+        <span class="card-arrow">→</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 第6章 -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-num">第 6 章</span>
+      <span class="section-title">"创造性"地工作——每天都要钻研创新</span>
+    </div>
+    <div class="cards">
+      <a class="card intro" href="chapters/44.html">
+        <div class="card-num">44</div>
+        <div class="card-title">章节导读</div>
+        <span class="card-arrow">→</span>
+      </a>
+      <a class="card" href="chapters/45.html">
+        <div class="card-num">45</div>
+        <div class="card-title">敢于走"别人没走过的路"</div>
+        <span class="card-arrow">→</span>
+      </a>
+      <a class="card" href="chapters/46.html">
+        <div class="card-num">46</div>
+        <div class="card-title">"扫地"改变人生</div>
+        <span class="card-arrow">→</span>
+      </a>
+      <a class="card" href="chapters/47.html">
+        <div class="card-num">47</div>
+        <div class="card-title">外行的长处是可以自由发想</div>
+        <span class="card-arrow">→</span>
+      </a>
+      <a class="card" href="chapters/48.html">
+        <div class="card-num">48</div>
+        <div class="card-title">既然定了计划，就一定要实现</div>
+        <span class="card-arrow">→</span>
+      </a>
+      <a class="card" href="chapters/49.html">
+        <div class="card-num">49</div>
+        <div class="card-title">乐观构思、悲观计划、乐观实行</div>
+        <span class="card-arrow">→</span>
+      </a>
+      <a class="card" href="chapters/50.html">
+        <div class="card-num">50</div>
+        <div class="card-title">将创造发明导向成功的"正确的地图"</div>
+        <span class="card-arrow">→</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 结语与附录 -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-num">结语 &amp; 附录</span>
+      <span class="section-title">人生·工作的结果 = 思维方式 × 热情 × 能力</span>
+    </div>
+    <div class="cards">
+      <a class="card intro" href="chapters/51.html">
+        <div class="card-num">51</div>
+        <div class="card-title">结语导读</div>
+        <span class="card-arrow">→</span>
+      </a>
+      <a class="card" href="chapters/52.html">
+        <div class="card-num">52</div>
+        <div class="card-title">做人的"正确的思维方式"</div>
+        <span class="card-arrow">→</span>
+      </a>
+      <a class="card" href="chapters/53.html">
+        <div class="card-num">53</div>
+        <div class="card-title">附录：经营者应该怎样工作</div>
+        <span class="card-arrow">→</span>
+      </a>
+      <a class="card" href="chapters/54.html">
+        <div class="card-num">54</div>
+        <div class="card-title">关于盛和塾</div>
+        <span class="card-arrow">→</span>
+      </a>
+    </div>
+  </section>
+
+</div>
+
+<footer class="site-footer">
+  《干法》学习笔记 &nbsp;·&nbsp; 稻盛和夫 著 &nbsp;·&nbsp; 曹岫云 译 &nbsp;·&nbsp; 共 54 节
+</footer>
+
+</body>
+</html>

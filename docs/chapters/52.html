@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>做人的"正确的思维方式" — 干法学习笔记</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "SimSun", sans-serif; background: #fafaf8; color: #1a1a1a; line-height: 1.85; font-size: 17px; }
+    .page { max-width: 740px; margin: 0 auto; padding: 60px 24px 100px; }
+    .meta { font-size: 13px; color: #999; letter-spacing: 0.05em; margin-bottom: 10px; }
+    h1 { font-size: 2rem; font-weight: 700; line-height: 1.3; margin-bottom: 20px; color: #111; }
+    .tagline { border-left: 4px solid #d4a84b; padding: 14px 20px; background: #fffdf5; font-size: 1.05rem; color: #6b4f1a; font-style: italic; margin-bottom: 48px; border-radius: 0 6px 6px 0; }
+    h2 { font-size: 1.15rem; font-weight: 700; color: #333; margin: 44px 0 16px; padding-bottom: 8px; border-bottom: 2px solid #e8e8e4; letter-spacing: 0.04em; }
+    p { margin-bottom: 1em; }
+    ul { list-style: none; padding: 0; }
+    ul li { padding: 8px 0 8px 28px; position: relative; border-bottom: 1px solid #f0f0ec; }
+    ul li:last-child { border-bottom: none; }
+    ul li::before { content: "▸"; position: absolute; left: 4px; color: #d4a84b; font-size: 0.85em; top: 10px; }
+    blockquote { border-left: 3px solid #c8c8c0; margin: 16px 0; padding: 10px 20px; background: #f7f7f5; color: #444; font-size: 0.97rem; border-radius: 0 4px 4px 0; }
+    hr { border: none; border-top: 1px solid #e0e0db; margin: 56px 0 0; }
+    .footer { margin-top: 16px; font-size: 13px; color: #bbb; text-align: center; }
+
+    /* 方程式视觉块 */
+    .equation-block {
+      margin: 40px 0;
+      background: linear-gradient(135deg, #fffbf0 0%, #fff8e6 100%);
+      border: 2px solid #d4a84b;
+      border-radius: 12px;
+      padding: 36px 28px;
+      text-align: center;
+    }
+    .equation-label {
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      color: #b8861a;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .equation-formula {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: #2a1a00;
+      line-height: 1.5;
+      letter-spacing: 0.04em;
+    }
+    .equation-formula .op {
+      color: #d4a84b;
+      margin: 0 6px;
+    }
+    .equation-vars {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-top: 24px;
+      flex-wrap: wrap;
+    }
+    .var-card {
+      background: #fff;
+      border: 1px solid #e8d8a8;
+      border-radius: 8px;
+      padding: 12px 18px;
+      min-width: 120px;
+      text-align: center;
+    }
+    .var-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #6b4f1a;
+    }
+    .var-range {
+      font-size: 12px;
+      color: #999;
+      margin-top: 4px;
+    }
+    .var-note {
+      font-size: 12px;
+      color: #c07a20;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+  <div class="meta">《干法》· 稻盛和夫 著 · 曹岫云 译 &nbsp;|&nbsp; 52 / 54</div>
+  <h1>做人的"正确的思维方式"</h1>
+  <div class="tagline">一句话带走：思维方式可以是负数——哪怕能力满分、热情满分，若持有负面的思维方式，乘积立即变为负值，人生将走向悲惨的反面。</div>
+
+  <div class="equation-block">
+    <div class="equation-label">稻盛和夫 · 人生方程式</div>
+    <div class="equation-formula">
+      人生·工作的结果
+      <span class="op">=</span>
+      思维方式
+      <span class="op">×</span>
+      热情
+      <span class="op">×</span>
+      能力
+    </div>
+    <div class="equation-vars">
+      <div class="var-card">
+        <div class="var-name">思维方式</div>
+        <div class="var-range">–100 ～ +100</div>
+        <div class="var-note">唯一可为负值</div>
+      </div>
+      <div class="var-card">
+        <div class="var-name">热情</div>
+        <div class="var-range">0 ～ 100</div>
+        <div class="var-note">由自己意志决定</div>
+      </div>
+      <div class="var-card">
+        <div class="var-name">能力</div>
+        <div class="var-range">0 ～ 100</div>
+        <div class="var-note">先天赋予</div>
+      </div>
+    </div>
+  </div>
+
+  <h2>核心观点</h2>
+  <p>稻盛历经初中升学、大学升学、就职考试的屡屡失意，从年轻时就开始思考：像自己这样平凡的人，要度过美好的人生，需要什么条件？观察周围有人成功有人失败，他寻找背后的法则，最终提炼出这个方程式：人生·工作的结果 = 思维方式 × 热情 × 能力。</p>
+  <p>"能力"是先天赋予，0到100分，不涉及个人意志；"热情"也是0到100分，但完全由自己的意志决定——这意味着哪怕能力普通，只要热情足够高，总分也可以远超天赋聪明却不努力的人（90分能力×30分热情=2700，vs 60分能力×90分热情=5400）。</p>
+  <p>但最关键的是"思维方式"。它的范围是-100到+100，是唯一可以是负数的变量。因为这是乘法，只要思维方式哪怕轻微偏向负值，整个乘积立即翻转为负。能力越强、热情越高，若持有负面思维方式，反而会造成更大的破坏。稻盛在书末列出了"正确的思维方式"清单：积极向上、善与人共事、性格开朗、充满善意、诚实正直、谦虚谨慎、勤奋努力、不自私无贪欲、有感恩心、能克制欲望……这些品质，才是人生方程式中真正的乘数。</p>
+
+  <h2>关键洞察</h2>
+  <ul>
+    <li>思维方式是方程式中权重最大的变量，因为它可以是负数，会让其他所有努力归零甚至变负</li>
+    <li>热情是唯一完全由自己决定的变量——这既是最大的希望（每个人都可以改变），也是最大的责任（没有借口）</li>
+    <li>近年风险企业经营者才华出众却折戟沉沙，根源不是能力和热情，而是思维方式变成了负值——成功往往是思维方式恶化的导火索</li>
+    <li>回顾自己70余年人生，稻盛说这个方程式真实准确地描述了工作和人生，是他向读者最真诚的总结</li>
+  </ul>
+
+  <h2>金句摘录</h2>
+  <blockquote>如果持有负面的"思维方式"，哪怕是很小的负数，乘积一下就成了负值，而"能力"越强，"热情"越高，反而会给人生和工作带来更大的负面影响，这是无情的事实。</blockquote>
+  <blockquote>要度过幸福的人生，要把工作做到最好、事业做到最大，就无论如何必须具备正确的、正面的"思维方式"。</blockquote>
+  <blockquote>如果能做到这些，我可以保证，你们的人生一定会硕果累累，一定会幸福美满。</blockquote>
+
+  <h2>标志性故事</h2>
+  <p>稻盛举了一个真实的数字对比：90分能力的人只有30分热情，乘积2700；60分能力的人有90分热情，乘积5400——后者是前者的两倍。而如果后者再加上90分的正向思维方式，乘积高达486000；但如果思维方式只是轻微偏负（-1分），乘积立刻变成-5400。同样的能力和热情，因为思维方式一正一负，人生结果从+486000到-5400，这就是"思维方式"的力量。</p>
+
+  <h2>行动要点</h2>
+  <ul>
+    <li>对照稻盛列出的"正确的思维方式"清单，诚实地评估自己目前处于正值还是负值：积极向上、善意、诚实、谦虚、不自私、感恩……哪几条你确信是正值？哪几条你在悄悄"扣分"？</li>
+    <li>在重要决策面前，用这个方程式自检：这个决定背后的思维方式是正的还是负的？如果是负的，能力和热情再高也不应该继续推进</li>
+    <li>把"思维方式可以是负数"这件事记住——成功之后特别容易发生思维方式的滑落，这时候最需要主动做自我检查</li>
+  </ul>
+
+  <hr>
+  <div class="footer">《干法》学习笔记 · 共 54 节</div>
+</div>
+</body>
+</html>

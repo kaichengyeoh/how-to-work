@@ -1,0 +1,6 @@
+epub_extracted/
+*.epub
+raw/
+.claude/
+__pycache__/
+*.pyc
